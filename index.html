@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#14213D" />
+
+<!-- ===================== SEO ===================== -->
+<title>TruWebz | Freelance Web Design — True Solutions, True Results</title>
+<meta name="description" content="TruWebz is freelance web design by Noah Trujillo — custom landing pages, booking sites, storefronts, and ongoing maintenance. True Solutions, True Results." />
+<meta name="keywords" content="freelance web designer, custom website design, small business website, landing page design, web design maintenance" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Noah Trujillo" />
+<link rel="canonical" href="https://truwebz.net/" />
+
+<link rel="icon" type="image/png" href="site_logo.png" />
+
+<!-- Open Graph / social share -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="TruWebz | Freelance Web Design" />
+<meta property="og:description" content="Custom landing pages, booking sites, storefronts, and ongoing maintenance. True Solutions, True Results." />
+<meta property="og:url" content="https://truwebz.net/" />
+<!-- Using the logo as a stand-in social preview image. Swap for a real 1200x630 photo/graphic later if you want a richer social card. -->
+<meta property="og:image" content="https://truwebz.net/site_logo.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TruWebz | Freelance Web Design" />
+<meta name="twitter:description" content="Custom landing pages, booking sites, storefronts, and ongoing maintenance. True Solutions, True Results." />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "TruWebz",
+  "description": "Freelance web design studio building custom landing pages, booking sites, storefronts, and ongoing site maintenance.",
+  "url": "https://truwebz.net/",
+  "telephone": "+13059870977",
+  "email": "noahtru@truwebz.net",
+  "founder": { "@type": "Person", "name": "Noah Trujillo" },
+  "sameAs": ["https://instagram.com/tru_webz"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   TRUWEBZ — light, minimal studio theme
+   White base + brand navy/slate (from the real logo). Modeled
+   after acclaimed solo-freelancer sites: generous whitespace,
+   restrained color, direct typography, no gradients/glow.
+   Single-file, no dependencies beyond Google Fonts.
+   ============================================================ */
+
+:root{
+  --bg:          #ffffff;
+  --bg-soft:     #F6F7FA;
+  --line:        #E4E7EC;
+  --navy:        #14213D;
+  --navy-2:      #1E2E52;
+  --slate:       #5B6B85;
+  --slate-tint:  rgba(91,107,133,.12);
+  --text:        #333B4D;
+  --muted:       #6B7280;
+  --green:       #2f9e44;
+  --red:         #c0392b;
+  --radius:      14px;
+  --maxw:        1200px;
+  --ease:        cubic-bezier(.22,.61,.36,1);
+  --font-display:'Sora', sans-serif;
+  --font-body:   'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font:inherit; }
+::selection{ background:var(--navy); color:#fff; }
+
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--line); border-radius:20px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--slate); }
+
+.wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+h1,h2,h3{ font-family:var(--font-display); font-weight:700; color:var(--navy); letter-spacing:-.01em; line-height:1.15; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.6em;
+  font-family:var(--font-body); font-weight:700; font-size:.95rem; letter-spacing:.01em;
+  padding:15px 28px; border-radius:100px; cursor:pointer;
+  border:1.5px solid transparent; transition:all .3s var(--ease);
+  white-space:nowrap;
+}
+.btn-primary{ background:var(--navy); color:#fff; }
+.btn-primary:hover{ background:var(--navy-2); transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(20,33,61,.4); }
+.btn-ghost{ background:transparent; color:var(--navy); border-color:var(--line); }
+.btn-ghost:hover{ border-color:var(--navy); background:var(--bg-soft); transform:translateY(-2px); }
+.btn:disabled{ opacity:.6; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
+
+/* ---------- Section framing ---------- */
+section{ position:relative; }
+.pad{ padding:120px 0; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-size:.78rem; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--slate);
+}
+.eyebrow::before{ content:""; width:22px; height:2px; background:var(--navy); display:inline-block; }
+.sec-head{ max-width:640px; margin:0 auto 56px; text-align:center; }
+.sec-head h2{ font-size:clamp(2.2rem,5vw,3.2rem); margin:16px 0 12px; }
+.sec-head p{ color:var(--muted); font-size:1.05rem; }
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ---------- Brand wordmark ---------- */
+.brand{ display:flex; align-items:center; font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--navy); }
+.slate{ color:var(--slate); }
+
+/* ---------- NAV ---------- */
+header.nav{ position:fixed; top:0; left:0; right:0; z-index:100; transition:all .35s var(--ease); padding:24px 0; background:rgba(255,255,255,0); }
+header.nav.scrolled{ background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:16px 0; }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.nav-links{ display:flex; align-items:center; gap:32px; }
+.nav-links a{ font-size:.92rem; font-weight:600; color:var(--text); transition:color .25s; position:relative; }
+.nav-links a::after{ content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--navy); transition:width .3s var(--ease); }
+.nav-links a:hover{ color:var(--navy); }
+.nav-links a:hover::after{ width:100%; }
+.nav-cta{ display:flex; align-items:center; gap:18px; }
+.nav-call{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:.9rem; color:var(--navy); }
+.nav-call svg{ width:16px; height:16px; color:var(--slate); }
+
+.hamburger{ display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:8px; }
+.hamburger span{ width:26px; height:2px; background:var(--navy); border-radius:2px; transition:.3s var(--ease); }
+.hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:99; background:var(--bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.mobile-menu.open{ opacity:1; pointer-events:auto; }
+.mobile-menu a{ font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--navy); padding:12px; }
+.mobile-menu a:active{ color:var(--slate); }
+.mobile-menu .btn{ margin-top:20px; font-size:1rem; color:#fff; }
+
+/* ---------- HERO ---------- */
+.hero{ padding:150px 0 80px; overflow:hidden; }
+.hero-ring{ position:absolute; right:-160px; top:50%; transform:translateY(-50%); width:560px; height:560px; border:1px solid var(--line); border-radius:50%; pointer-events:none; z-index:0; }
+.hero-ring::before{ content:""; position:absolute; inset:56px; border:1px solid var(--line); border-radius:50%; }
+.hero-ring::after{ content:""; position:absolute; top:14%; right:10%; width:10px; height:10px; border-radius:50%; background:var(--slate); box-shadow:0 0 0 5px var(--slate-tint); }
+.hero-inner{ position:relative; max-width:720px; margin:0 auto; text-align:center; z-index:1; }
+.hero-logo{ width:150px; height:auto; margin:0 auto 28px; }
+.hero-h1{ font-size:clamp(2.6rem,6.5vw,4.2rem); font-weight:700; margin-bottom:10px; }
+.hero-tagline{ font-family:var(--font-display); font-weight:600; font-size:clamp(1.3rem,3vw,1.7rem); color:var(--slate); margin-bottom:24px; }
+.hero-sub{ font-size:1.1rem; color:var(--muted); max-width:540px; margin:0 auto 36px; }
+.cta-row{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:44px; }
+.hero-meta{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); font-weight:600; letter-spacing:.02em; }
+.hero-meta .sep{ color:var(--line); }
+
+/* ---------- ABOUT ---------- */
+.about{ background:var(--bg-soft); }
+.about-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:72px; align-items:center; }
+.about-photo{ position:relative; aspect-ratio:4/5; border-radius:var(--radius); background:var(--bg); border:1px solid var(--line); overflow:hidden; }
+.about-photo .badge{
+  position:absolute; left:20px; bottom:20px; background:var(--bg);
+  border:1px solid var(--line); padding:10px 16px; border-radius:100px; font-size:.8rem; font-weight:700; color:var(--navy);
+}
+.about-text h2{ font-size:clamp(2rem,4.5vw,2.8rem); margin:16px 0 20px; }
+.about-text p{ color:var(--text); margin-bottom:16px; font-size:1.02rem; }
+.about-list{ display:flex; flex-direction:column; gap:14px; margin:28px 0; }
+.about-list li{ display:flex; align-items:center; gap:12px; font-weight:600; font-size:.96rem; color:var(--navy); }
+.about-list svg{ width:20px; height:20px; color:var(--slate); flex-shrink:0; }
+
+/* ---------- SERVICES ---------- */
+.services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.svc{ background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:32px 28px; transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.svc:hover{ transform:translateY(-6px); border-color:var(--navy); box-shadow:0 16px 32px -18px rgba(20,33,61,.25); }
+.svc-ico{ width:52px; height:52px; border-radius:12px; background:var(--slate-tint); display:grid; place-items:center; margin-bottom:20px; color:var(--navy); }
+.svc-ico svg{ width:26px; height:26px; }
+.svc h3{ font-size:1.15rem; margin-bottom:10px; }
+.svc p{ color:var(--muted); font-size:.92rem; margin-bottom:18px; }
+.svc-link{ font-size:.88rem; font-weight:700; color:var(--navy); }
+.svc-link:hover{ color:var(--slate); }
+
+/* ---------- PORTFOLIO ---------- */
+.portfolio{ background:var(--bg-soft); }
+.portfolio-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.proj-card{ display:block; background:var(--bg); border:1px dashed var(--line); border-radius:var(--radius); padding:40px 28px; text-align:center; transition:transform .3s var(--ease), border-color .3s var(--ease); }
+.proj-card:hover{ transform:translateY(-4px); border-color:var(--slate); }
+.proj-ico{ width:48px; height:48px; margin:0 auto 18px; color:var(--slate); opacity:.9; }
+.proj-card h3{ font-size:1.05rem; margin-bottom:8px; color:var(--muted); }
+.proj-card p{ color:var(--muted); font-size:.88rem; }
+
+/* ---------- REVIEWS ---------- */
+.reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.rev-card{ background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:32px 28px; transition:transform .3s var(--ease); }
+.rev-card:hover{ transform:translateY(-4px); }
+.rev-card .quote-ico{ width:26px; height:26px; color:var(--line); margin-bottom:18px; }
+.skeleton-bar{ height:10px; border-radius:6px; background:var(--bg-soft); margin-bottom:10px; }
+.skeleton-bar.w-80{ width:80%; }
+.skeleton-bar.w-60{ width:60%; }
+.skeleton-bar.w-40{ width:40%; margin-bottom:0; }
+.rev-badge{
+  display:inline-block; margin-top:20px; font-size:.72rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); background:var(--bg-soft); padding:6px 12px; border-radius:100px;
+}
+.rev-text{ color:var(--text); font-size:.96rem; margin-bottom:14px; }
+.rev-stars{ color:var(--navy); letter-spacing:.15em; margin-bottom:10px; }
+.rev-name{ font-weight:700; font-size:.92rem; color:var(--navy); }
+.rev-role{ color:var(--muted); font-size:.84rem; }
+
+/* ---------- CONTACT ---------- */
+.contact-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; }
+.contact-links{ display:flex; flex-direction:column; gap:16px; }
+.contact-link{ display:flex; align-items:center; gap:16px; background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; transition:border-color .3s, transform .3s var(--ease); }
+.contact-link:hover{ border-color:var(--navy); transform:translateY(-3px); }
+.contact-link .ico{ width:44px; height:44px; border-radius:10px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; color:var(--navy); flex-shrink:0; }
+.contact-link .ico svg{ width:22px; height:22px; }
+.contact-link .label{ display:block; font-size:.8rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+.contact-link .value{ font-size:1.02rem; font-weight:700; color:var(--navy); }
+.contact-form{ background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius); padding:36px; }
+.field{ margin-bottom:20px; }
+.field label{ display:block; font-size:.82rem; font-weight:700; margin-bottom:8px; color:var(--navy); }
+.field input, .field textarea{
+  width:100%; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:13px 16px;
+  color:var(--text); font-family:var(--font-body); font-size:.95rem; transition:border-color .25s;
+}
+.field input:focus, .field textarea:focus{ outline:none; border-color:var(--navy); }
+.field textarea{ resize:vertical; min-height:120px; }
+.contact-form .btn-primary{ width:100%; justify-content:center; margin-top:4px; }
+.form-status{ min-height:1.4em; font-size:.88rem; font-weight:600; margin-top:14px; }
+.form-status.success{ color:var(--green); }
+.form-status.error{ color:var(--red); }
+
+/* ---------- FOOTER ---------- */
+.footer{ background:var(--bg-soft); border-top:1px solid var(--line); padding:80px 0 32px; }
+.foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; margin-bottom:56px; }
+.foot-brand .brand{ margin-bottom:16px; }
+.foot-brand p{ color:var(--muted); font-size:.92rem; max-width:320px; margin-bottom:20px; }
+.foot-col h4{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:18px; }
+.foot-col a{ display:block; color:var(--text); font-size:.92rem; margin-bottom:12px; transition:color .2s; }
+.foot-col a:hover{ color:var(--navy); }
+.foot-social{ display:flex; gap:10px; }
+.foot-social a{ width:38px; height:38px; border-radius:10px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; color:var(--slate); }
+.foot-social a:hover{ color:var(--navy); border-color:var(--navy); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:28px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .services-grid{ grid-template-columns:repeat(2,1fr); }
+  .portfolio-grid, .reviews-grid{ grid-template-columns:repeat(2,1fr); }
+  .about-grid{ grid-template-columns:1fr; gap:48px; }
+  .about-photo{ max-width:340px; margin:0 auto; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns:1fr 1fr; }
+  .hero-ring{ width:420px; height:420px; right:-120px; opacity:.7; }
+}
+@media (max-width:720px){
+  .nav-links, .nav-call{ display:none; }
+  .nav-cta .btn-primary{ display:none; }
+  .hamburger{ display:flex; }
+  .pad{ padding:80px 0; }
+  .services-grid, .portfolio-grid, .reviews-grid{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns:1fr; gap:36px; }
+  .sec-head{ margin-bottom:40px; }
+  .hero{ padding:120px 0 70px; }
+  .hero-ring{ display:none; }
+}
+@media (max-width:420px){
+  .wrap{ padding:0 18px; }
+  .cta-row{ flex-direction:column; align-items:stretch; }
+  .cta-row .btn{ justify-content:center; }
+  .contact-form{ padding:26px 20px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="brand">Tru<span class="slate">webz</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+13059870977" class="nav-call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5h3.2l1.4 4.6-2.1 1.7a12.4 12.4 0 0 0 5.7 5.7l1.7-2.1 4.6 1.4v3.2a1.6 1.6 0 0 1-1.7 1.6A17.6 17.6 0 0 1 2.9 5.2a1.6 1.6 0 0 1 1.6-1.7Z"/></svg>
+        (305) 987-0977
+      </a>
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary">Start a Project</a>
+</div>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-ring"></div>
+    <div class="wrap hero-inner">
+      <img src="site_logo.png" alt="TruWebz logo" class="hero-logo" />
+      <p class="eyebrow">Freelance Web Design</p>
+      <h1 class="hero-h1">Tru<span class="slate">webz</span></h1>
+      <p class="hero-tagline">True Solutions, True Results.</p>
+      <p class="hero-sub">designing custom websites for small businesses and independent professionals — solo, start to finish, from first sketch to launch</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">Start a Project</a>
+        <a href="#services" class="btn btn-ghost">View Services</a>
+      </div>
+      <div class="hero-meta">
+        <span>Solo-run</span><span class="sep">•</span><span>Custom-built</span><span class="sep">•</span><span>Fast turnaround</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about pad" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <!-- Cropped via object-position to frame Noah and avoid the black video-frame bars baked into hero.png.
+             Swap src for a proper headshot later and reset object-position to "50% 50%". -->
+        <img src="hero.png" alt="Noah Trujillo, founder of TruWebz, on the Brooklyn Bridge" style="width:100%;height:100%;object-fit:cover;object-position:50% 56%;" />
+        <span class="badge">Founder &amp; Web Designer</span>
+      </div>
+      <div class="about-text reveal">
+        <p class="eyebrow">About</p>
+        <h2>Hi, I'm Noah.</h2>
+        <p>TruWebz is a one-person web design studio — which means when you work with me, you work directly with the person actually building your site. No account managers, no hand-offs, no templates pretending to be custom.</p>
+        <p>I focus on simple, fast, good-looking websites for small businesses and independent professionals — barbers, boutiques, service providers, anyone who needs a site that works as hard as they do.</p>
+        <ul class="about-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17l11-11"/></svg> Custom-built, no cookie-cutter templates</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17l11-11"/></svg> Direct line to your developer — always</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17l11-11"/></svg> Fast, honest turnaround times</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17l11-11"/></svg> Ongoing support after launch</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="services pad" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What I Do</p>
+        <h2>Services</h2>
+        <p>A few of the ways I can help you get online — or get a better site than the one you've got.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"><!-- rendered by renderServices() --></div>
+    </div>
+  </section>
+
+  <!-- ===================== PORTFOLIO ===================== -->
+  <section class="portfolio pad" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>Recent Work</h2>
+        <p>Portfolio launching soon — check back for real client projects.</p>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"><!-- rendered by renderPortfolio() --></div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEWS ===================== -->
+  <section class="reviews pad" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Reviews</p>
+        <h2>What Clients Say</h2>
+        <p>Reviews coming soon — check back once the first projects wrap up.</p>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"><!-- rendered by renderReviews() --></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="contact pad" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Let's build something.</h2>
+        <p>Have a project in mind? Reach out directly or send a message below.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-links reveal">
+          <a class="contact-link" href="tel:+13059870977">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5h3.2l1.4 4.6-2.1 1.7a12.4 12.4 0 0 0 5.7 5.7l1.7-2.1 4.6 1.4v3.2a1.6 1.6 0 0 1-1.7 1.6A17.6 17.6 0 0 1 2.9 5.2a1.6 1.6 0 0 1 1.6-1.7Z"/></svg></span>
+            <span><span class="label">Call</span><span class="value">(305) 987-0977</span></span>
+          </a>
+          <a class="contact-link" href="mailto:noahtru@truwebz.net">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg></span>
+            <span><span class="label">Email</span><span class="value">noahtru@truwebz.net</span></span>
+          </a>
+          <a class="contact-link" href="https://instagram.com/tru_webz" target="_blank" rel="noopener noreferrer">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg></span>
+            <span><span class="label">Instagram</span><span class="value">@tru_webz</span></span>
+          </a>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="cfSubmit">Send Message</button>
+          <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#hero" class="brand">Tru<span class="slate">webz</span></a>
+        <p>Freelance web design by Noah Trujillo. True Solutions, True Results.</p>
+        <div class="foot-social">
+          <a href="https://instagram.com/tru_webz" target="_blank" rel="noopener noreferrer" aria-label="TruWebz on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Get In Touch</h4>
+        <a href="tel:+13059870977">(305) 987-0977</a>
+        <a href="mailto:noahtru@truwebz.net">noahtru@truwebz.net</a>
+        <a href="https://instagram.com/tru_webz" target="_blank" rel="noopener noreferrer">@tru_webz</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> TruWebz. All rights reserved.</span>
+      <span>True Solutions, True Results.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var CONFIG = {
+    services: [
+      { title: 'Booking &amp; Reservation Sites', description: 'Appointment-ready sites so clients can book you without a single phone call.', icon: 'calendar' },
+      { title: 'Landing Pages', description: 'Sharp, focused single-page sites built to convert visitors into leads.', icon: 'layout' },
+      { title: 'E-Commerce &amp; Storefronts', description: 'Online stores that make it easy for customers to browse, choose, and buy.', icon: 'cart' },
+      { title: 'Custom Sites &amp; Maintenance', description: 'Fully custom builds plus ongoing updates, so your site keeps working long after launch.', icon: 'code' }
+    ],
+
+    // Empty at launch — intentional. Push objects here to go live with real work, no other changes needed.
+    // Shape: { title: 'Client Name', description: 'Short project blurb.', image: 'project-1.jpg', link: 'https://...' }
+    portfolio: [],
+
+    // Empty at launch — intentional. Push objects here once real reviews exist.
+    // Shape: { quote: '...', name: 'Client Name', role: 'Business Name', rating: 5 }
+    reviews: []
+  };
+
+  var ICONS = {
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+    layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>',
+    cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3h2.4l2.1 11.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.5 7H6"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 2.5 12 8 19M16 5l5.5 7-5.5 7"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 3.6 2.4 6.2 5 7.8-2.6 1.6-4.4 4.2-5 7.8-.6-3.6-2.4-6.2-5-7.8 2.6-1.6 4.4-4.2 5-7.8Z"/></svg>',
+    quote: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 6.5C5 6.5 3 8.7 3 11.3c0 2.4 1.7 4.3 4 4.6-.2 1.6-1.2 2.7-2.6 3.3l.6 1.3c2.7-.8 4.6-2.9 4.6-6.4V6.5H7.5Zm10 0c-2.5 0-4.5 2.2-4.5 4.8 0 2.4 1.7 4.3 4 4.6-.2 1.6-1.2 2.7-2.6 3.3l.6 1.3c2.7-.8 4.6-2.9 4.6-6.4V6.5h-2.1Z"/></svg>'
+  };
+
+  function renderServices(){
+    var el = document.getElementById('servicesGrid');
+    if(!el) return;
+    el.innerHTML = CONFIG.services.map(function(s){
+      return '<article class="svc reveal">' +
+        '<div class="svc-ico">' + (ICONS[s.icon] || '') + '</div>' +
+        '<h3>' + s.title + '</h3>' +
+        '<p>' + s.description + '</p>' +
+        '<a href="#contact" class="svc-link">Let\'s talk <span aria-hidden="true">→</span></a>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderPortfolio(){
+    var el = document.getElementById('portfolioGrid');
+    if(!el) return;
+    if(CONFIG.portfolio.length === 0){
+      el.innerHTML = [1,2,3].map(function(){
+        return '<div class="proj-card reveal">' +
+          '<div class="proj-ico">' + ICONS.sparkle + '</div>' +
+          '<h3>Project Coming Soon</h3>' +
+          '<p>New client work will be featured here.</p>' +
+        '</div>';
+      }).join('');
+      return;
+    }
+    el.innerHTML = CONFIG.portfolio.map(function(p){
+      return '<a class="proj-card reveal" href="' + (p.link || '#') + '" target="_blank" rel="noopener noreferrer">' +
+        (p.image ? '<img src="' + p.image + '" alt="' + p.title + '">' : '') +
+        '<h3>' + p.title + '</h3>' +
+        '<p>' + p.description + '</p>' +
+      '</a>';
+    }).join('');
+  }
+
+  function renderReviews(){
+    var el = document.getElementById('reviewsGrid');
+    if(!el) return;
+    if(CONFIG.reviews.length === 0){
+      el.innerHTML = [1,2,3].map(function(){
+        return '<div class="rev-card reveal">' +
+          '<div class="quote-ico">' + ICONS.quote + '</div>' +
+          '<div class="skeleton-bar w-80"></div>' +
+          '<div class="skeleton-bar w-60"></div>' +
+          '<div class="skeleton-bar w-40"></div>' +
+          '<span class="rev-badge">Coming Soon</span>' +
+        '</div>';
+      }).join('');
+      return;
+    }
+    el.innerHTML = CONFIG.reviews.map(function(r){
+      var stars = new Array((r.rating || 5) + 1).join('★');
+      return '<div class="rev-card reveal">' +
+        '<div class="quote-ico">' + ICONS.quote + '</div>' +
+        '<p class="rev-text">' + r.quote + '</p>' +
+        '<p class="rev-stars">' + stars + '</p>' +
+        '<p class="rev-name">' + r.name + '</p>' +
+        '<p class="rev-role">' + (r.role || '') + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  renderServices();
+  renderPortfolio();
+  renderReviews();
+
+  // ---- Nav scroll state ----
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---- Hamburger / mobile menu ----
+  var burger = document.getElementById('hamburger');
+  var menu = document.getElementById('mobileMenu');
+  function toggleMenu(force){
+    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ toggleMenu(); });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ toggleMenu(false); });
+  });
+
+  // ---- Scroll-reveal ----
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ---- Contact form (Formspree) ----
+  // TODO: sign up at formspree.io, create a form, and replace [FORMSPREE_ID] below with your real form ID.
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/[FORMSPREE_ID]';
+  var form = document.getElementById('contactForm');
+  var statusEl = document.getElementById('cfStatus');
+  var submitBtn = document.getElementById('cfSubmit');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    statusEl.textContent = '';
+    statusEl.className = 'form-status';
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(res){
+      if(res.ok){
+        form.reset();
+        statusEl.textContent = 'Thanks — your message is in. I\'ll get back to you soon.';
+        statusEl.classList.add('success');
+        return;
+      }
+      return res.json().then(function(data){
+        var msg = (data && data.errors) ? data.errors.map(function(err){ return err.message; }).join(', ') : 'Something went wrong.';
+        throw new Error(msg);
+      });
+    }).catch(function(){
+      statusEl.textContent = 'Message couldn\'t be sent — email me directly at noahtru@truwebz.net instead.';
+      statusEl.classList.add('error');
+    }).finally(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    });
+  });
+
+  // ---- Footer year ----
+  var yearEl = document.getElementById('year');
+  if(yearEl){ yearEl.textContent = new Date().getFullYear(); }
+
+})();
+</script>
+</body>
+</html>
